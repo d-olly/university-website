@@ -1,4 +1,5 @@
 import os
+import time
 
 import requests
 from flask import Flask, request, jsonify, render_template, session
@@ -13,6 +14,7 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 # رابط الـ Router (فريق التجميع) كاملًا مع المسار، مثال: https://xxxx.up.railway.app/route
 # لو فاضي: الموقع يستخدم الـ mock الداخلي (ردود تجريبية) ولا يحتاج أي سيرفر آخر.
 ROUTER_URL = os.environ.get("ROUTER_URL", "").strip()
+FACULTY_MEMORY_SECONDS = 600  # الكلية المحفوظة تُنسى بعد 10 دقايق من آخر استخدام
 REQUEST_TIMEOUT = (5, 30)  # 5 ثواني للاتصال، و30 للرد (أول سؤال عندهم قد يتأخر)
 
 # الصفحة ترسل gov أو nat، والـ Router ينتظر Public أو National
@@ -51,6 +53,10 @@ def chat():
         session.pop("pending_question", None)
         session["university"] = current_uni
 
+    # الكلية المحفوظة تنتهي صلاحيتها بعد فترة
+    if time.time() - session.get("faculty_ts", 0) > FACULTY_MEMORY_SECONDS:
+        session.pop("faculty", None)
+
     # رد المستخدم على طلب التوضيح: نعيد السؤال الأصلي مع الكلية
     if session.get("pending_question") and detected_faculty:
         question = session.pop("pending_question")
@@ -63,6 +69,7 @@ def chat():
 
     if faculty:
         session["faculty"] = faculty
+        session["faculty_ts"] = time.time()
 
     payload = prepare_request(question)
     if faculty:
@@ -93,6 +100,7 @@ def chat():
             "sources": source_urls,
             "endpoint": "router" if ROUTER_URL else "mock_endpoint",
             "status": status,
+            "faculty": faculty,   # الكلية المستخدمة في الإجابة، لتظهر للمستخدم
         })
 
     except requests.exceptions.Timeout:
@@ -101,6 +109,14 @@ def chat():
         return error_reply("تعذر الاتصال بالخدمة حاليًا. حاول لاحقًا.", "offline", 503)
     except (requests.exceptions.RequestException, ValueError):
         return error_reply("حدث خطأ أثناء الاتصال بالخدمة.", "error", 500)
+
+
+@app.route("/api/reset", methods=["POST"])
+def reset():
+    """ينسى الكلية والسؤال المعلّق (زر × في الشات)."""
+    for key in ("faculty", "faculty_ts", "pending_question"):
+        session.pop(key, None)
+    return jsonify({"ok": True})
 
 
 if __name__ == "__main__":
