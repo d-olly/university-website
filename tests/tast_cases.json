@@ -1,0 +1,89 @@
+{
+  "description": "Test cases for the University Website Semantic Web chatbot mock endpoint. All answers are demo data, not official university information.",
+  "endpoint": "http://127.0.0.1:8000/api/chat",
+  "method": "POST",
+  "request_format": {
+    "question": "string",
+    "faculty": "string (optional)"
+  },
+  "response_format": {
+    "status": "answered | needs_clarification | not_published | not_found",
+    "answer": "Arabic text",
+    "sources": [
+      {
+        "url": "string",
+        "retrieved_at": "YYYY-MM-DD"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "TC01",
+      "name": "Answered - general university information",
+      "request": {
+        "question": "ما هي الكليات المتاحة؟"
+      },
+      "expected_status": "answered",
+      "purpose": "يتأكد أن المحاكاة ترجع إجابة عندما تكون هناك معلومة تجريبية."
+    },
+    {
+      "id": "TC02",
+      "name": "Needs clarification - faculty missing",
+      "request": {
+        "question": "ما هي مصاريف الكلية؟"
+      },
+      "expected_status": "needs_clarification",
+      "purpose": "يتأكد أن النظام يطلب تحديد الكلية عندما لا يرسل المستخدم faculty."
+    },
+    {
+      "id": "TC03",
+      "name": "Answered - faculty provided",
+      "request": {
+        "question": "ما هي المصاريف؟",
+        "faculty": "حاسبات ومعلومات"
+      },
+      "expected_status": "answered",
+      "purpose": "يتأكد أن السؤال يمكن الإجابة عنه تجريبيًا عند تحديد الكلية."
+    },
+    {
+      "id": "TC04",
+      "name": "Not published",
+      "request": {
+        "question": "ما موعد التقديم للعام القادم؟"
+      },
+      "expected_status": "not_published",
+      "purpose": "يتأكد من حالة المعلومة التي لم يتم نشرها رسميًا."
+    },
+    {
+      "id": "TC05",
+      "name": "Not found",
+      "request": {
+        "question": "ما رقم هاتف الدكتور فلان؟"
+      },
+      "expected_status": "not_found",
+      "purpose": "يتأكد من حالة عدم العثور على معلومة مرتبطة بالسؤال."
+    },
+    {
+      "id": "TC06",
+      "name": "Timeout simulation",
+      "request": {
+        "question": "اختبار توقف الخدمة"
+      },
+      "expected_transport_result": "timeout",
+      "client_timeout_seconds": 2,
+      "mock_delay_seconds": 8,
+      "purpose": "المحاكاة تتأخر 8 ثوانٍ؛ يجب أن يضبط app.py مهلة أقل (مثل ثانيتين) ويتعامل مع Timeout."
+    },
+    {
+      "id": "TC07",
+      "name": "Endpoint unavailable",
+      "request": {
+        "question": "ما هي الكليات المتاحة؟"
+      },
+      "expected_transport_result": "connection_error",
+      "steps": "أوقف mock_endpoint.py باستخدام Ctrl+C ثم حاول إرسال الطلب من app.py.",
+      "purpose": "يتأكد من تعامل app.py مع توقف الخادم وعدم إمكانية الاتصال."
+    }
+  ],
+  "important_note": "الردود وروابط example.com تجريبية فقط. يجب استبدالها بمعلومات ومصادر حقيقية إذا طلب فريق التجميع ذلك."
+}

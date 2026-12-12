@@ -1,0 +1,135 @@
+{
+  "universities": [
+    {
+      "name": "جامعة قنا الحكومية (جامعة جنوب الوادي سابقًا)",
+      "website": "https://www.svu.edu.eg/ar/",
+      "faculties": [
+        {
+          "name": "كلية التربية",
+          "url": "https://www.svu.edu.eg/faculties/edu/"
+        },
+        {
+          "name": "كلية العلوم",
+          "url": "https://www.svu.edu.eg/faculties/sci/"
+        },
+        {
+          "name": "كلية الآداب",
+          "url": "https://www.svu.edu.eg/faculties/art/"
+        },
+        {
+          "name": "كلية الطب البيطري",
+          "url": "https://www.svu.edu.eg/faculties/vet/"
+        },
+        {
+          "name": "كلية التربية النوعية",
+          "url": "https://www.svu.edu.eg/faculties/sed/"
+        },
+        {
+          "name": "كلية التجارة",
+          "url": "https://www.svu.edu.eg/faculties/com/"
+        },
+        {
+          "name": "كلية الزراعة",
+          "url": "https://www.svu.edu.eg/faculties/agr/"
+        },
+        {
+          "name": "كلية الآثار",
+          "url": "https://www.svu.edu.eg/faculties/arch/"
+        },
+        {
+          "name": "كلية الحقوق",
+          "url": "https://www.svu.edu.eg/faculties/law/"
+        },
+        {
+          "name": "كلية الطب",
+          "url": "https://www.svu.edu.eg/faculties/med/"
+        },
+        {
+          "name": "كلية علوم الرياضة",
+          "url": "https://www.svu.edu.eg/faculties/phed/"
+        },
+        {
+          "name": "كلية التمريض",
+          "url": "https://www.svu.edu.eg/faculties/nurs/"
+        },
+        {
+          "name": "كلية الهندسة",
+          "url": "https://www.svu.edu.eg/faculties/eng/"
+        },
+        {
+          "name": "كلية طب الفم والأسنان",
+          "url": "https://www.svu.edu.eg/faculties/dent/"
+        },
+        {
+          "name": "كلية الإعلام وتكنولوجيا الاتصال",
+          "url": "https://www.svu.edu.eg/faculties/mass/"
+        },
+        {
+          "name": "كلية العلاج الطبيعي",
+          "url": "https://www.svu.edu.eg/ar/"
+        },
+        {
+          "name": "كلية الصيدلة",
+          "url": "https://www.svu.edu.eg/faculties/pharm/"
+        },
+        {
+          "name": "كلية الحاسبات والمعلومات",
+          "url": "https://www.svu.edu.eg/faculties/fci/"
+        }
+      ],
+      "institutes": [
+        {
+          "name": "المعهد الفني للتمريض",
+          "url": "https://www.svu.edu.eg/faculties/inurs/"
+        },
+        {
+          "name": "المعهد الفني الصحي",
+          "url": "https://www.svu.edu.eg/faculties/hti/"
+        }
+      ]
+    },
+    {
+      "name": "جامعة جنوب الوادي الأهلية",
+      "website": "https://www.svnu.edu.eg/",
+      "faculties": [
+        {
+          "name": "برنامج الطب والجراحة",
+          "url": "https://www.svnu.edu.eg/med/index.html"
+        },
+        {
+          "name": "برنامج العلاج الطبيعي",
+          "url": "https://www.svnu.edu.eg/ther/index.html"
+        },
+        {
+          "name": "برنامج الصيدلة",
+          "url": "https://www.svnu.edu.eg/pharm/index.html"
+        },
+        {
+          "name": "برنامج طب الفم والأسنان",
+          "url": "https://www.svnu.edu.eg/dent/index.html"
+        },
+        {
+          "name": "برنامج التمريض",
+          "url": "https://www.svnu.edu.eg/nurs/index.html"
+        },
+        {
+          "name": "برنامج الحاسبات والذكاء الاصطناعي",
+          "url": "https://www.svnu.edu.eg/com/index.html"
+        },
+        {
+          "name": "برنامج الهندسة",
+          "url": "https://www.svnu.edu.eg/eng/index.html"
+        },
+        {
+          "name": "برنامج الألسن",
+          "url": "https://www.svnu.edu.eg/alsun/index.html"
+        },
+        {
+          "name": "برنامج العلوم الإدارية والمالية",
+          "url": "https://www.svnu.edu.eg/msci/index.html"
+        }
+      ],
+      "institutes": []
+    }
+  ]
+}
