@@ -8,7 +8,7 @@ The system combines a university website with an interactive chatbot interface t
 
 The project uses structured university data and contextual information to support the chatbot functionality.
 
-**Note:** The website and its local backend are currently runnable. Integration with the final aggregation team's API is handled separately and is not yet completed.
+**Note:** The chatbot is connected to the aggregation team's router (`https://svnu-ai-router-backend.vercel.app/chat`). The URL can be overridden with the `ROUTER_URL` environment variable.
 
 ## 2. Project Objectives
 

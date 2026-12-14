@@ -1,25 +1,23 @@
 # رفع الموقع على Railway (أو Render)
 
-## قبل الرفع
-1. استبدلوا في الـ repo الملفات: app.py و context.py و mock_endpoint.py و requirements.txt، وأضيفوا Procfile.
-2. تأكدوا إن .venv و __pycache__ مش مرفوعين (موجودين في .gitignore).
+الموقع مربوط بالـ Router الحقيقي على:
+`https://svnu-ai-router-backend.vercel.app/chat`
+ومفيش أي ردود تجريبية (mock) في المشروع.
 
 ## على Railway
-1. railway.com ثم Login with GitHub ثم New Project ثم Deploy from GitHub repo، واختاروا الـ repo.
-2. من تبويب Variables أضيفوا:
-   - SECRET_KEY = أي نص طويل عشوائي
-   - ROUTER_URL = (سيبوه فاضي دلوقتي، يتملي لما فريق التجميع يبعت الرابط)
+1. railway.com ثم Login with GitHub ثم New Project ثم Deploy from GitHub repo، واختاري الـ repo.
+2. من تبويب Variables أضيفي:
+   - SECRET_KEY = أي نص طويل عشوائي (مهم)
+   - ROUTER_URL = (اختياري) لو عايزة تغيري رابط الـ Router. لو سبتيه فاضي هيستخدم الرابط اللي فوق.
 3. من Settings ثم Networking ثم Generate Domain.
-4. افتحوا الرابط، وافتحوا كمان /health. المفروض يظهر mode: mock.
-
-## لما رابط الـ Router يوصل
-غيّروا ROUTER_URL في Variables للرابط الكامل مع المسار، مثال: https://xxxx.up.railway.app/route
-والموقع هيعيد النشر لوحده، وبعدها /health يظهر mode: router.
+4. افتحي الرابط، وافتحي كمان /health. المفروض يظهر mode: router مع رابط الـ Router.
 
 ## على Render (بديل)
-New ثم Web Service ثم الـ repo. Build Command: pip install -r requirements.txt . Start Command: gunicorn app:app .
+New ثم Web Service ثم الـ repo.
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 90`
 وبعدها نفس المتغيرات.
 
 ## ملاحظات
-- طالما ROUTER_URL فاضي، الموقع بيشتغل على ردود تجريبية مكتوب عليها [عرض تجريبي].
-- الخطط المجانية وشروطها بتتغير وبعضها بينيّم الخدمة لو مفيش استخدام، فجرّبوا الرابط قبل العرض.
+- لو الـ Router مش متاح، الموقع بيعرض رسالة خطأ واضحة (تعذر الاتصال / الخدمة استغرقت وقتًا طويلًا) بدل أي رد مزيف.
+- الخطط المجانية بتنيّم الخدمة لو مفيش استخدام، فجرّبي الرابط قبل العرض.

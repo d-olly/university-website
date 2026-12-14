@@ -5,15 +5,15 @@ import requests
 from flask import Flask, request, jsonify, render_template, session
 
 from context import prepare_request, extract_faculty, normalize_arabic as normalize_ar
-from mock_endpoint import get_mock_answer
 
 app = Flask(__name__)
 # على الاستضافة: اضبطي SECRET_KEY كمتغير بيئة (أي نص طويل عشوائي)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
-# رابط الـ Router (فريق التجميع) كاملًا مع المسار، مثال: https://xxxx.up.railway.app/route
-# لو فاضي: الموقع يستخدم الـ mock الداخلي (ردود تجريبية) ولا يحتاج أي سيرفر آخر.
-ROUTER_URL = os.environ.get("ROUTER_URL", "").strip()
+# رابط الـ Router (فريق التجميع) كاملًا مع المسار.
+# ممكن تغيّريه من متغير بيئة اسمه ROUTER_URL بدون تعديل الكود.
+DEFAULT_ROUTER_URL = "https://svnu-ai-router-backend.vercel.app/chat"
+ROUTER_URL = os.environ.get("ROUTER_URL", DEFAULT_ROUTER_URL).strip() or DEFAULT_ROUTER_URL
 FACULTY_MEMORY_SECONDS = 600  # الكلية المحفوظة تُنسى بعد 10 دقايق من آخر استخدام
 REQUEST_TIMEOUT = (5, 30)  # 5 ثواني للاتصال، و30 للرد (أول سؤال عندهم قد يتأخر)
 
@@ -33,7 +33,7 @@ def home():
 
 @app.route("/health")
 def health():
-    return jsonify({"ok": True, "mode": "router" if ROUTER_URL else "mock"})
+    return jsonify({"ok": True, "mode": "router", "router_url": ROUTER_URL})
 
 
 @app.route("/api/chat", methods=["POST"])
@@ -79,14 +79,9 @@ def chat():
         payload["university"] = university
 
     try:
-        if ROUTER_URL:
-            response = requests.post(ROUTER_URL, json=payload, timeout=REQUEST_TIMEOUT)
-            response.raise_for_status()
-            result = response.json()
-        else:
-            if "اختبار توقف الخدمة" in question:   # محاكاة تأخر الخدمة بدون تعطيل السيرفر
-                return error_reply("الخدمة استغرقت وقتًا طويلًا. حاول مرة أخرى.", "timeout", 504)
-            result = get_mock_answer(question, payload.get("faculty", ""))
+        response = requests.post(ROUTER_URL, json=payload, timeout=REQUEST_TIMEOUT)
+        response.raise_for_status()
+        result = response.json()
 
         status = result.get("status", "")
         if status == "success":      # الراوتر الحالي يرجّع success بدل answered
@@ -100,7 +95,7 @@ def chat():
         return jsonify({
             "answer": result.get("answer", "لم أتمكن من الحصول على إجابة."),
             "sources": source_urls,
-            "endpoint": "router" if ROUTER_URL else "mock_endpoint",
+            "endpoint": "router",
             "status": status,
             "faculty": faculty,   # الكلية المستخدمة في الإجابة، لتظهر للمستخدم
         })

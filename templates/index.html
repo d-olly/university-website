@@ -232,10 +232,10 @@ add("b","أهلًا بك. اسألني عن قيادات الجامعة وعمد
 function setCtx(f){const c=$("#ctx");if(!c)return;c.innerHTML=f?`<span>السياق: ${esc(f)}</span><button type="button" aria-label="إلغاء الكلية">×</button>`:"";c.style.display=f?"flex":"none"}
 $("#ctx").onclick=e=>{if(e.target.tagName==="BUTTON"){fetch("/api/reset",{method:"POST"}).catch(()=>{});setCtx(null)}};
 async function ask(q){toggle(true);$("#sug").style.display="none";add("u",esc(q));const t=add("b typing","<i></i><i></i><i></i>");let r,live=true;
- try{const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,university:UNI})});if(!res.ok)throw 0;r=await res.json()}
- catch(_){live=false;await wait(600);r={answer:"هذا رد تجريبي من الواجهة لأن الـ backend غير متصل. شغّل app.py لتصلك الإجابة من الـ endpoint.",sources:[],endpoint:"offline"}}
+ try{const res=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,university:UNI})});r=await res.json().catch(()=>null);if(!r||!r.answer)throw 0;live=res.ok}
+ catch(_){live=false;r={answer:"تعذر الاتصال بالخدمة حاليًا. حاول لاحقًا.",sources:[],endpoint:"offline"}}
  t.remove();setCtx(r.faculty);add("b",esc(r.answer)+`<br><span class="tag">${esc(r.endpoint||"")}</span>`+(r.sources||[]).map(u=>`<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(""));
- $("#mode").textContent=live?"متصل بالـ backend":"وضع تجريبي: الـ backend غير متصل"}
+ $("#mode").textContent=live?"متصل بالـ backend":"الخدمة غير متاحة حاليًا"}
 sw(fromHash(),true);upd();
 </script>
 </body></html>
