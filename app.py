@@ -89,6 +89,8 @@ def chat():
             result = get_mock_answer(question, payload.get("faculty", ""))
 
         status = result.get("status", "")
+        if status == "success":      # الراوتر الحالي يرجّع success بدل answered
+            status = "answered"
         if status == "needs_clarification":
             session["pending_question"] = question
 
