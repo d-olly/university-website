@@ -35,7 +35,6 @@ The project is organized into the following files and directories:
 
 - **app.py:** Main Flask application.
 - **context.py:** Handles chatbot context and university data.
-- **mock_endpoint.py:** Provides a mock API endpoint for testing.
 - **requirements.txt:** Lists the required Python packages.
 - **README.md:** Main project documentation.
 - **DEPLOYMENT.md:** Contains setup and deployment instructions.
@@ -166,7 +165,7 @@ The chatbot backend is intended to communicate with the aggregation team's API.
 
 The final API integration and endpoint configuration are handled by the aggregation team.
 
-Until the real endpoint is connected, chatbot responses may be provided through the current mock or demonstration behavior.
+The chatbot is connected to the real router. If it is unreachable, the site shows a clear error message (no mock responses).
 
 ## 10. Team Collaboration
 

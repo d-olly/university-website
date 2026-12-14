@@ -88,7 +88,7 @@ CTRL + C
 - The `.venv` directory contains the local virtual environment and should not be uploaded to GitHub.
 - Dependencies are listed in `requirements.txt`.
 - The chatbot's final connection to the aggregation team's API is handled separately.
-- Until the real API endpoint is integrated, the chatbot may display mock or demonstration responses.
+- No mock responses are used. If the router is unreachable, the site shows a clear error message.
 - The project currently runs locally and requires additional configuration for public hosting.
 
 ## 10. Troubleshooting
