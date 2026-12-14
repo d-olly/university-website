@@ -143,14 +143,14 @@ const GOVF=["الطب","طب الفم والأسنان","الصيدلة","الع
 const NATF=["الطب والجراحة","طب الفم والأسنان","الصيدلة","التمريض","العلاج الطبيعي","الهندسة","الحاسبات والذكاء الاصطناعي","الألسن","العلوم الإدارية والمالية"];
 const D={
 gov:{name:"جامعة جنوب الوادي",small:"جامعة قنا الحكومية",lbl:"الجامعة الحكومية",other:"nat",otherLbl:"انتقل إلى الجامعة الأهلية",h0:12,fac:GOVF,
- sub:"تعلّم. اكتشف. انطلق. اسأل المساعد الذكي وستصلك الإجابة مباشرة.",ph:"مثال: ما شروط القبول في كلية الحاسبات؟",
+ sub:"تعلّم. اكتشف. انطلق. اسأل المساعد الذكي وستصلك الإجابة مباشرة.",ph:"مثال: من هو عميد كلية الهندسة؟",
  ak:"عن الجامعة",at:"كل ما تريد معرفته عن الجامعة",ap:"تضم الجامعة الحكومية 20 كلية ومعهدًا. اسأل عن الأقسام وشروط القبول والمصروفات وآخر الأخبار.",
  fl:"الكليات والمعاهد",fs:"20 كلية ومعهدًا في الجامعة الحكومية. اضغط على أي كلية لتسأل المساعد عنها مباشرة.",
  feats:[["book","كليات ومعاهد","طب وهندسة وعلوم وآداب وتربية وغيرها من التخصصات في مكان واحد.","ما الكليات والمعاهد في الجامعة الحكومية؟","تصفح الكليات"],["cup","قبول ومصروفات","شروط القبول وخطوات التقديم للطلاب المصريين والوافدين.","كيف أقدّم كطالب وافد؟","اعرف المزيد"],["target","أخبار وأنشطة","تابع آخر أخبار الجامعة وفعالياتها من الموقع الرسمي.","ما آخر أخبار الجامعة؟","آخر الأخبار"]],
  stats:[[20,"كلية ومعهد"],[9,"برامج في الجامعة الأهلية"],[29,"كلية وبرنامج يغطيها المساعد"],[24,"ساعة، المساعد متاح دائمًا"]],
  links:[["موقع جامعة جنوب الوادي","svu.edu.eg","https://www.svu.edu.eg/ar/"],["موقع الجامعة الأهلية","svnu.edu.eg","http://www.svnu.edu.eg"]]},
 nat:{name:"جامعة جنوب الوادي الأهلية",small:"South Valley National University",lbl:"الجامعة الأهلية",other:"gov",otherLbl:"انتقل إلى الجامعة الحكومية",h0:25,fac:NATF,
- sub:"تعلّم. اكتشف. انطلق. اسأل المساعد الذكي وستصلك الإجابة مباشرة.",ph:"مثال: ما مصروفات كلية الصيدلة؟",
+ sub:"تعلّم. اكتشف. انطلق. اسأل المساعد الذكي وستصلك الإجابة مباشرة.",ph:"مثال: من هو عميد كلية الهندسة؟",
  ak:"عن الجامعة",at:"برامج حديثة تواكب سوق العمل",ap:"تضم الجامعة الأهلية 9 برامج حديثة. اسأل عن المصروفات وشروط القبول والأقسام وآخر الأخبار.",
  fl:"برامج الجامعة الأهلية",fs:"9 برامج حديثة تواكب سوق العمل. اضغط على أي كلية لتسأل المساعد عنها مباشرة.",
  feats:[["cap","برامج حديثة","تسعة برامج في الطب والهندسة والحاسبات والألسن والعلوم الإدارية.","ما برامج الجامعة الأهلية؟","تصفح البرامج"],["cup","مصروفات معلنة","اعرف مصروفات كل كلية وشروط القبول قبل التقديم.","ما مصروفات كلية الصيدلة بالأهلية؟","اعرف المزيد"],["target","أخبار وأنشطة","تابع آخر أخبار الجامعة الأهلية وفعالياتها.","ما آخر أخبار الجامعة الأهلية؟","آخر الأخبار"]],
@@ -182,7 +182,7 @@ sport:'<circle cx="32" cy="32" r="23"/><path d="M32 20l10 7-4 12H26l-4-12zM32 20
 function ficon(n){const k=/الفم/.test(n)?"dent":/البيطري/.test(n)?"vet":/الصيدلة/.test(n)?"pharm":/الطبيعي/.test(n)?"phys":/المعهد الفني الصحي/.test(n)?"health":/تمريض/.test(n)?"nurs":/الطب/.test(n)?"med":/ذكاء/.test(n)?"ai":/الحاسبات/.test(n)?"comp":/الإدارية/.test(n)?"mgmt":/العلوم/.test(n)?"sci":/الهندسة/.test(n)?"eng":/الزراعة/.test(n)?"agri":/التجارة/.test(n)?"comm":/الحقوق/.test(n)?"law":/الإعلام/.test(n)?"media":/الآداب/.test(n)?"arts":/الألسن/.test(n)?"lang":/الرياضية/.test(n)?"sport":/النوعية/.test(n)?"speced":/التربية/.test(n)?"edu":/الآثار/.test(n)?"arch":"arts";
  return `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FI[k]}</svg>`}
 const WORDS={gov:["الطب","الهندسة","الحاسبات والمعلومات","الصيدلة","الحقوق","التربية","الزراعة"],nat:["الطب والجراحة","الصيدلة","الهندسة","الحاسبات والذكاء الاصطناعي","الألسن"]};let WI=-1;
-const SUG=["ما أقسام كلية الهندسة؟","ما مصروفات كلية الصيدلة بالأهلية؟","كيف أقدّم كطالب وافد؟","ما آخر أخبار الجامعة؟"];
+const SUG=["من هو رئيس جامعة قنا؟","من هو عميد كلية الهندسة؟","من هو وكيل كلية التربية النوعية لشؤون التعليم والطلاب؟","من هو الأمين العام للجامعة؟"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
 let UNI="gov";
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);const t=+e.target.dataset.n;let s=null;const f=ts=>{s=s||ts;const p=Math.min((ts-s)/1200,1);e.target.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
@@ -228,7 +228,7 @@ $("#cf2").onsubmit=e=>{e.preventDefault();const v=$("#cm").value.trim();if(v){as
 $("#f").onsubmit=e=>{e.preventDefault();const v=$("#q").value.trim();if(v){$("#q").value="";ask(v)}};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function add(c,h){const d=document.createElement("div");d.className="m "+c;d.innerHTML=h;$("#msgs").appendChild(d);$("#msgs").scrollTop=1e6;return d}
-add("b","أهلًا بك. اسألني عن الكليات أو القبول أو الأخبار.");
+add("b","أهلًا بك. اسألني عن قيادات الجامعة وعمداء الكليات.");
 function setCtx(f){const c=$("#ctx");if(!c)return;c.innerHTML=f?`<span>السياق: ${esc(f)}</span><button type="button" aria-label="إلغاء الكلية">×</button>`:"";c.style.display=f?"flex":"none"}
 $("#ctx").onclick=e=>{if(e.target.tagName==="BUTTON"){fetch("/api/reset",{method:"POST"}).catch(()=>{});setCtx(null)}};
 async function ask(q){toggle(true);$("#sug").style.display="none";add("u",esc(q));const t=add("b typing","<i></i><i></i><i></i>");let r,live=true;
